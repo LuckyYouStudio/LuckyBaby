@@ -52,6 +52,7 @@ npm run ios:device      # 装到数据线连着的 iPhone（Release 包，独立
 - 视觉：米白纸张感 + 深松绿 + 杏色；每个角色一个颜色（mom 松绿、dad 杏色、family 灰蓝）。
 
 ## 已知
+- iOS 27 要求 UIScene 生命周期，否则启动即崩（1.0.1 线上事故）。由 `plugins/withSceneLifecycle.js` 在 prebuild 时补 Info.plist 与 SceneDelegate；升级 Expo 后若模板变了插件会报错，对照更新，别删。发版前必须在最新 iOS 真机上冷启动一次。
 - `expo start` 用 CI=1 会禁用热更新。
 - Web 端 `Alert` 是空实现，弹窗统一用 `src/lib/alert.ts`。
 - RLS 里被策略调用的函数（my_role/can_see）必须 SECURITY DEFINER，否则 members 表策略递归。
